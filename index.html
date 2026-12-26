@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuaderno de gastos</title><meta name="robots" content="noindex"><meta name="description" content="Gastos de cada mes y del año"><meta property="og:title" content="Cuaderno de gastos"><meta property="og:description" content="Gastos de cada mes y del año"><meta name="theme-color" content="#a3dedb">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuaderno de gastos</title><meta name="robots" content="noindex"><meta name="description" content="Gastos de cada mes y del año"><meta property="og:title" content="Cuaderno de gastos"><meta property="og:description" content="Gastos de cada mes y del año"><meta name="theme-color" content="#a3dedb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f4648" media="(prefers-color-scheme: dark)"><meta property="og:image" content="https://fantasmincrea.github.io/gastos/icono-512.png"><link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-title" content="Gastos">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Kalam:wght@700&display=swap">
 <style id="css">
 :root{color-scheme:light dark;--cover:light-dark(#a3dedb,#0f4648);--paper:light-dark(#fff,#10191c);--grid:light-dark(#e3f2f1,#18262a);--ink:light-dark(#17205c,#e9f2f3);--soft:light-dark(#4a5280,#a9bcc2);--pen:light-dark(#2733a0,#aab6ff);--onpen:light-dark(#fff,#10191c);--red:light-dark(#b81f2d,#ff9a9f);--line:light-dark(#bcdedc,#2b4146)}
@@ -44,11 +44,13 @@ li:hover>.it{background:var(--grid)}.it b{font-weight:600}.it small{display:bloc
 dialog{border:0;border-radius:12px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}
 form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}form input,form select{width:100%;font-weight:400}
 footer{border-top:2px solid var(--pen)}
-@media(max-width:760px){.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige{width:100%;flex-wrap:nowrap}#elige label:last-child{flex:1}#elige label:last-child select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}}
+@media(display-mode:standalone){#baja{display:none}}
+ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
+@media(max-width:760px){#marca{width:100%;justify-content:space-between;gap:8px}#marca h1{font-size:25px}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige{width:100%;flex-wrap:nowrap}#elige label:last-child{flex:1}#elige label:last-child select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}}
 </style></head><body>
 <div id="raiz">
 <header class="band cover"><div class="in">
-<div class="row sp"><h1>Cuaderno de gastos</h1><div class="row" id="elige"><label>Año<select id="sa"></select></label><label>Mes<select id="sm"></select></label></div></div>
+<div class="row sp"><div class="row" id="marca"><h1>Cuaderno de gastos</h1><button id="baja">Descargar app</button></div><div class="row" id="elige"><label>Año<select id="sa"></select></label><label>Mes<select id="sm"></select></label></div></div>
 <div class="top"><div><p id="de"></p><p class="big" id="total"></p><p id="frase"></p></div><div id="bars" aria-label="Gasto por mes en soles"></div></div>
 <section id="cam" hidden><div class="row"><label id="lm">Mes de la lista<select id="cmes"></select></label><span class="btn main" id="b1">Tomar foto<input type="file" id="f1" accept="image/*" capture="environment" aria-label="Tomar foto"></span><span class="btn" id="b2">Elegir una o más fotos<input type="file" id="f2" accept="image/*" multiple aria-label="Elegir una o más fotos"></span><button id="parar" hidden>Detener</button></div><p class="sm" id="camtxt" style="margin-top:8px"></p></section>
 <div id="avisos" aria-live="polite"></div><div id="toast" role="status"></div>
@@ -60,6 +62,7 @@ footer{border-top:2px solid var(--pen)}
 <div id="ci" style="display:grid;gap:14px"><label>Producto<input id="ip" maxlength="80" autocomplete="off"></label><label>Cantidad<input id="ic" inputmode="decimal"></label><label>Monto total de la línea (S/)<input id="im" inputmode="decimal"></label><label>Categoría<select id="ik"></select></label><label>Nota<input id="in" maxlength="120" autocomplete="off"></label></div>
 <div id="ch" style="display:grid;gap:14px"><label>Mes<select id="hm"></select></label><label>Total escrito en la hoja (S/), si lo tiene<input id="he" inputmode="decimal"></label></div>
 <p class="red" id="derr" role="alert"></p><div class="row"><button class="main" type="submit">Guardar</button><button type="button" id="dno">Cancelar</button><button type="button" id="ddel" class="link red">Borrar</button></div></form></dialog>
+<dialog id="ins" aria-labelledby="it"><h2 id="it">Descargar la app</h2><ol id="ip2"></ol><p class="sm" id="in2"></p><p style="margin-top:14px"><button class="main" id="ino">Entendido</button></p></dialog>
 <dialog id="cfg" aria-labelledby="ct"><form id="fc"><h2 id="ct">Editar en este equipo</h2>
 <p class="sm" id="cinf"></p>
 <label>Llave de GitHub, para guardar cambios<input id="kg" type="password" autocomplete="off" spellcheck="false"></label>
@@ -94,7 +97,8 @@ const nube=(()=>{
     if(!r.ok)throw falla(r);const j=await r.json();if(!j.content)throw{code:'red'};
     return{sha:j.sha,...valida(JSON.parse(de64(j.content)))};
   }
-  const emite=()=>oye?.(D);
+  const emite=()=>{loc.set('copia',JSON.stringify({act,hojas:D}));oye?.(D)};
+  const copia=()=>{if(D)return;try{const x=valida(JSON.parse(loc.get('copia')));D=x.hojas;act=x.act;oye?.(D)}catch{}};
   // Lectura pública: primero la API (al instante); si se agotó su límite, la copia directa (hasta 5 minutos de atraso).
   async function lee(){
     if(Date.now()-escrito<70000)return;
@@ -118,7 +122,7 @@ const nube=(()=>{
     }
     throw{code:'red'};
   }
-  return{lee,cambia,oir:f=>{oye=f;if(D)f(D)}};
+  return{lee,cambia,copia,oir:f=>{oye=f;if(D)f(D)}};
 })();
 const ESQ={type:'object',properties:{items:{type:'array',items:{type:'object',properties:{cantidad:{type:'number'},producto:{type:'string'},categoria:{type:'string',enum:CAT},monto:{type:['number','null']},duda:{type:'string'}},required:['cantidad','producto','categoria','monto','duda']}},total_escrito:{type:['number','null']}},required:['items','total_escrito']};
 async function gemini(prompt,blobs,signal){
@@ -313,8 +317,23 @@ $('fc').onsubmit=async ev=>{
     aviso='';fija();permisos();$('cfg').close();pinta();refresca();
   }catch{mal('No hay conexión. Vuelve a intentar.')}finally{b.disabled=false}
 };
+// ---- App instalable
+let inst=null;
+const app=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(app())$('baja').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
+addEventListener('appinstalled',()=>{inst=null;$('baja').hidden=true});
+$('baja').onclick=async()=>{
+  if(inst){const e=inst;inst=null;e.prompt();try{if((await e.userChoice).outcome==='accepted')$('baja').hidden=true}catch{}return}
+  const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1,and=/Android/.test(u);
+  $('ip2').innerHTML=(ios?['Abre esta página en Safari. Si llegaste desde WhatsApp, elige abrirla en el navegador.','Toca el botón Compartir (un cuadrado con una flecha hacia arriba).','Elige «Agregar a inicio» y luego «Agregar».']:and?['Abre esta página en Chrome. Si llegaste desde WhatsApp, elige abrirla en el navegador.','Toca el menú de tres puntos, arriba a la derecha.','Elige «Agregar a la pantalla principal» o «Instalar app».']:['Abre esta página en Chrome o Edge.','Busca el ícono de instalar, a la derecha de la barra de direcciones.','Toca «Instalar».']).map(x=>'<li>'+x+'</li>').join('');
+  $('in2').textContent=loc.get('github')&&ios?'En iPhone, la app guarda sus datos aparte: tendrás que pegar tus claves una vez dentro de ella.':'Si ya la instalaste, búscala como «Gastos» entre tus aplicaciones.';
+  $('ins').showModal();
+};
+$('ino').onclick=()=>$('ins').close();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 nube.oir(D=>{if(!vivo&&!location.hash)anio=undefined;hojas=orden(Object.entries(D).map(([id,h])=>limpia(id,h)));aplica();vivo=true;permisos();pinta()});
-async function refresca(){try{await nube.lee();aviso=''}catch(e){aviso=e?.code==='llave'?FALLO.llave:vivo?'Sin conexión: puede faltar lo último.':'No se pudieron cargar los gastos. Revisa tu internet.'}pintaEstado()}
+async function refresca(){try{await nube.lee();aviso=''}catch(e){nube.copia();aviso=e?.code==='llave'?FALLO.llave:vivo?'Sin conexión: puede faltar lo último.':'No se pudieron cargar los gastos. Revisa tu internet.'}pintaEstado()}
 fija();pinta();refresca();
 setInterval(()=>{if(!document.hidden)refresca()},120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresca()});
