@@ -1,5 +1,5 @@
 {
- "act": 1798307066564,
+ "act": 1798307319267,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -375,6 +375,167 @@
      "k": "Otros",
      "m": 11.2,
      "n": ""
+    }
+   ]
+  },
+  "imgiu48zpl4x6ce8": {
+   "mes": "2027-01",
+   "creado": 1798307319267,
+   "manual": false,
+   "huella": "9f6d5ae11aa75b8f926036a7",
+   "escrito": null,
+   "items": [
+    {
+     "i": "cklz7zqg",
+     "c": 1,
+     "p": "Café",
+     "k": "Despensa",
+     "m": 3,
+     "n": ""
+    },
+    {
+     "i": "8kdnkisp",
+     "c": 2,
+     "p": "Sporade",
+     "k": "Agua y rehidratantes",
+     "m": 5.6,
+     "n": ""
+    },
+    {
+     "i": "8vfi74vs",
+     "c": 1,
+     "p": "Guaraná 2 L",
+     "k": "Gaseosas",
+     "m": 6.5,
+     "n": "Escritura poco clara; parece Guaraná 2 L"
+    },
+    {
+     "i": "hoi6pm9e",
+     "c": 1,
+     "p": "Inca Kola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": ""
+    },
+    {
+     "i": "mgnatfto",
+     "c": 1,
+     "p": "Pepsi 1½ L",
+     "k": "Gaseosas",
+     "m": 5,
+     "n": ""
+    },
+    {
+     "i": "t9qei6nf",
+     "c": 1,
+     "p": "Agua",
+     "k": "Agua y rehidratantes",
+     "m": 1.5,
+     "n": "Escritura poco clara; parece Agua"
+    },
+    {
+     "i": "7ouugr2q",
+     "c": 1,
+     "p": "Sporade",
+     "k": "Agua y rehidratantes",
+     "m": 2.8,
+     "n": ""
+    },
+    {
+     "i": "kandl2qf",
+     "c": 1,
+     "p": "Coca-Cola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": ""
+    },
+    {
+     "i": "ch22ducu",
+     "c": 1,
+     "p": "Huevos (1 kg)",
+     "k": "Huevos y embutidos",
+     "m": 8,
+     "n": ""
+    },
+    {
+     "i": "nqbakw0o",
+     "c": 1,
+     "p": "Guaraná 3 L",
+     "k": "Gaseosas",
+     "m": 9.5,
+     "n": "Escritura poco clara; parece Guaraná 3 L"
+    },
+    {
+     "i": "7hpmeub4",
+     "c": 2,
+     "p": "Chorizo",
+     "k": "Huevos y embutidos",
+     "m": 8,
+     "n": ""
+    },
+    {
+     "i": "kry2ejqp",
+     "c": 1,
+     "p": "Inca Kola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": ""
+    },
+    {
+     "i": "os8igi40",
+     "c": 1,
+     "p": "Pepsi 1½ L",
+     "k": "Gaseosas",
+     "m": 5,
+     "n": ""
+    },
+    {
+     "i": "nrhionpd",
+     "c": 1,
+     "p": "Turrón",
+     "k": "Panadería y dulces",
+     "m": 0.8,
+     "n": "Monto poco claro; parece 0.8"
+    },
+    {
+     "i": "sboxyhph",
+     "c": 1,
+     "p": "Mantequilla Gloria",
+     "k": "Mantequilla y lácteos",
+     "m": 12.5,
+     "n": ""
+    },
+    {
+     "i": "3sv6x0lh",
+     "c": 1,
+     "p": "Agua",
+     "k": "Agua y rehidratantes",
+     "m": 1.5,
+     "n": "Escritura poco clara; parece Agua"
+    },
+    {
+     "i": "l9oft628",
+     "c": 1,
+     "p": "Coca-Cola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": ""
+    },
+    {
+     "i": "rfuc2wvs",
+     "c": 1,
+     "p": "Conserva de frutas",
+     "k": "Despensa",
+     "m": 12.5,
+     "n": ""
+    },
+    {
+     "i": "5tkv3enb",
+     "c": 1,
+     "p": "Fanta 2 L",
+     "k": "Gaseosas",
+     "m": 8.5,
+     "n": "Escritura poco clara; parece Fanta 2 L"
     }
    ]
   }
