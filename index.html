@@ -43,7 +43,7 @@ li:hover>.it{background:var(--grid)}.it b{font-weight:600}.it small{display:bloc
 #filtro input{flex:1 1 200px}
 dialog{border:0;border-radius:12px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}
 form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}form input,form select{width:100%;font-weight:400}
-footer{border-top:2px solid var(--pen)}
+footer.band{padding-top:0}footer .in{justify-content:flex-end}#estado:empty{display:none}#estado{margin-right:auto}
 @media(display-mode:standalone){#baja{display:none}}
 ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
 @media(max-width:760px){#marca{width:100%;justify-content:space-between;gap:8px}#marca h1{font-size:25px}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige{width:100%;flex-wrap:nowrap}#elige label:last-child{flex:1}#elige label:last-child select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}}
@@ -57,7 +57,7 @@ ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
 </div></header>
 <main class="band paper"><div class="in"><div id="dos"><div id="lista"><div id="filtro" class="row" hidden><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><select id="orden" aria-label="Orden"><option value="hoja">Como en la hoja</option><option value="monto">Mayor monto primero</option></select></div>
 <div id="hojas"></div></div><div id="vista"></div></div></div></main>
-<footer class="band cover"><div class="in row sp"><p class="sm" id="estado"></p><div class="row"><button id="csv" hidden>Descargar para Excel</button></div></div></footer>
+<footer class="band paper"><div class="in row"><p class="sm" id="estado"></p><div class="row"><button id="csv" hidden>Descargar para Excel</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><form id="fi"><h2 id="dt"></h2>
 <div id="ci" style="display:grid;gap:14px"><label>Producto<input id="ip" maxlength="80" autocomplete="off"></label><label>Cantidad<input id="ic" inputmode="decimal"></label><label>Monto total de la línea (S/)<input id="im" inputmode="decimal"></label><label>Categoría<select id="ik"></select></label><label>Nota<input id="in" maxlength="120" autocomplete="off"></label></div>
 <div id="ch" style="display:grid;gap:14px"><label>Mes<select id="hm"></select></label><label>Total escrito en la hoja (S/), si lo tiene<input id="he" inputmode="decimal"></label></div>
@@ -145,8 +145,11 @@ const ruta=()=>{const m=location.hash.match(/^#mes-(\d{4})-(\d\d)$/),r=location.
 const ir=(a,v)=>{const h=v==='todo'?'#anio-'+a:'#mes-'+a+'-'+v;if(location.hash===h)pinta();else location.hash=h};
 const anios=()=>{const l=hojas.map(h=>+h.mes.slice(0,4)).filter(a=>a>2000),a=Math.min(2026,anio||2026,...l),b=Math.max(2027,anio||0,hoy.getFullYear(),...l);return Array.from({length:b-a+1},(_,i)=>a+i)};
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
-// Productos de una categoría: en un mes, de mayor a menor; en el año, mes por mes.
-const listaCat=(l,porMes)=>'<ul>'+[...l].sort((a,b)=>(porMes?a.mes.localeCompare(b.mes):0)||b.m-a.m).map(i=>'<li class="it"><span>'+i.c+'</span><div><b>'+esc(i.p)+'</b>'+(porMes||i.c!==1?'<small>'+[porMes?MES[+i.mes.slice(5)-1]:'',i.c!==1?S(Math.round(cent(i.m)/i.c))+' c/u':''].filter(Boolean).join(' · ')+'</small>':'')+'</div><span>'+S(cent(i.m))+'</span></li>').join('')+'</ul>';
+// Productos de una categoría: los iguales van juntos, con su cantidad y su monto sumados.
+const listaCat=(l,porMes)=>{
+  const g={};for(const i of l){const x=g[i.p.trim().toLowerCase().replace(/\s+/g,' ')]??={p:i.p,c:0,m:0,u:new Set(),ms:new Set()};x.c+=i.c;x.m+=cent(i.m);x.u.add(Math.round(cent(i.m)/i.c));x.ms.add(+i.mes?.slice(5))}
+  return '<ul>'+Object.values(g).sort((a,b)=>b.m-a.m).map(x=>{const n=[porMes?[...x.ms].sort((a,b)=>a-b).map(m=>MES[m-1]).join(', '):'',x.c!==1&&x.u.size===1?S([...x.u][0])+' c/u':''].filter(Boolean).join(' · ');
+    return '<li class="it"><span>'+Number(x.c.toFixed(2))+'</span><div><b>'+esc(x.p)+'</b>'+(n?'<small>'+n+'</small>':'')+'</div><span>'+S(x.m)+'</span></li>'}).join('')+'</ul>'};
 let catA='';
 const catBars=(items,porMes)=>{const t=suma(items),r=CAT.map(k=>[k,suma(items.filter(i=>i.k===k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=r[0]?.[1]||1;return r.map(([k,v])=>'<div class="cat"><button data-cat="'+esc(k)+'" aria-expanded="'+(catA===k)+'"><span><b>'+esc(k)+'</b><span>'+S(v)+' <span class="soft">· '+(100*v/t).toFixed(0)+'%</span></span></span><i style="width:'+(100*v/mx)+'%"></i></button>'+(catA===k?listaCat(items.filter(i=>i.k===k),porMes):'')+'</div>').join('')};
 const difTxt=(h)=>{if(h.escrito==null)return '<span class="soft">La hoja no tiene total escrito</span>';const d=cent(h.escrito)-suma(h.items);return d?'<span class="red">La hoja dice '+S(cent(h.escrito))+': '+S(Math.abs(d))+(d>0?' de más':' de menos')+'</span>':'<span>Cuadra con el total escrito</span>'};
@@ -198,7 +201,7 @@ function pintaAvisos(){
 let tm8;
 const avisa=(t,o={})=>{const a={t,...o};if(o.ed)avisos=avisos.filter(x=>!x.ed);avisos.push(a);if(avisos.length>8)avisos.shift();if(o.ed){clearTimeout(tm8);tm8=setTimeout(()=>{avisos=avisos.filter(x=>x!==a);pintaAvisos()},9000)}pintaAvisos();return a};
 function pintaEstado(){
-  $('estado').textContent=aviso||(!vivo?'Cargando los gastos.':ed?'Los cambios se guardan solos. Tu familia los ve en unos minutos.':'Montos en soles. Se actualiza solo.');
+  $('estado').textContent=aviso||'';
   $('csv').hidden=!hojas.length;$('csv').disabled=!hojas.some(h=>h.mes.startsWith(anio));
 }
 const FALLO={llave:'La llave de GitHub no es válida o venció. Para cambiarla, toca 5 veces el título de arriba.',permiso:'La llave de GitHub no tiene permiso para guardar en este repositorio.',limite:'GitHub pide esperar unos minutos.',red:'No se pudo guardar. Revisa tu internet y vuelve a intentar.'};
