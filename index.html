@@ -35,6 +35,15 @@ button:disabled{opacity:.5;cursor:default}
 .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
 .soft{color:var(--soft)}.red{color:var(--red);font-weight:600}.sm{font-size:14px}
 .cat{margin-top:4px}.cat>button{display:block;width:100%;border:0;background:none;padding:6px 0;text-align:left;font-weight:400;border-radius:4px}.cat>button:hover b{text-decoration:underline}.cat>button>span{display:flex;justify-content:space-between;gap:12px}.cat b{font-weight:400}.cat [aria-expanded=true] b{font-weight:700}.cat>button b::before{content:'';display:inline-block;border:5px solid transparent;border-left:7px solid var(--pen);border-right:0;margin-right:9px}.cat [aria-expanded=true] b::before{border:5px solid transparent;border-top:7px solid var(--pen);border-bottom:0;margin-right:6px;vertical-align:2px}.cat ul{margin:2px 0 14px;padding-left:16px}.cat li .it b{font-weight:600}.cat i{display:block;height:10px;background:var(--pen);border-radius:3px;min-width:2px;margin-top:3px}
+:root{--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888)}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;margin:0 0 30px;padding:0 0 22px;border-bottom:2px solid var(--pen)}.datos div{display:grid;align-content:start}.datos dt{font-size:14px;color:var(--soft)}.datos dd{margin:0;font-size:21px;font-weight:700;line-height:1.3}.datos dd+dd{font-size:14px;font-weight:400;color:var(--soft)}
+.sec{margin-top:36px}.sec>p{color:var(--soft);max-width:65ch}
+.ley{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}.ley span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+.gru{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:240px;margin-top:6px}.gru>div{display:flex;flex-direction:column;border-radius:4px}.gru>div:hover,.mapa button:hover{background:var(--grid)}.gru p{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:1px solid var(--soft);min-height:0}.gru i{flex:0 1 18px;border-radius:4px 4px 0 0;background:var(--c)}.gru small{text-align:center;font-size:13px;padding-top:4px}
+.mapa b{font-weight:400}.mapa{display:grid;grid-template-columns:190px repeat(12,minmax(0,1fr));gap:2px;margin-top:12px;align-items:center}.mapa small{text-align:center;font-size:13px}.mapa button,.mapa u{display:block;border:0;border-radius:4px;height:36px;min-height:0;padding:0;width:100%}.mapa u{background:var(--grid)}.mapa button i{display:block;height:100%;border-radius:4px;background:color-mix(in oklab,var(--pen) var(--p),var(--paper))}
+.tabla{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child{text-align:left;white-space:normal}td{font-weight:400}tbody th{font-weight:400}thead th{border-bottom:2px solid var(--pen)}tr.tot>*{font-weight:700;border:0}summary{cursor:pointer;font-weight:600;padding:12px 0}
+.top10 li{border:0;padding:5px 0}.top10 span{display:flex;justify-content:space-between;gap:12px}.top10 i{display:block;height:10px;background:var(--pen);border-radius:0 4px 4px 0;min-width:2px;margin-top:3px}
+#tip{position:fixed;z-index:6;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:8px 12px;font-size:14px;max-width:260px;white-space:pre-line}
 ul{list-style:none;margin:8px 0 0;padding:0}
 li{border-bottom:1px solid var(--line)}
 .it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;width:100%;align-items:start;text-align:left;border:0;border-radius:0;background:none;padding:8px 2px;font-weight:400;min-height:44px}
@@ -46,14 +55,14 @@ form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}form 
 footer.band{padding-top:0}footer .in{justify-content:flex-end}#estado:empty{display:none}#estado{margin-right:auto}
 @media(display-mode:standalone){#baja{display:none}}
 ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
-@media(max-width:760px){#cab{gap:5px 8px}#cab h1{font-size:min(25px,5.9vw);flex:1;white-space:nowrap}#elige{display:contents}#cab::after{content:'';order:1;flex-basis:100%}#elige label{order:2}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige label:last-of-type{flex:1}#elige label:last-of-type select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}}
+@media(max-width:760px){#cab{gap:5px 8px}#cab h1{font-size:min(25px,5.9vw);flex:1;white-space:nowrap}#elige{display:contents}#cab::after{content:'';order:1;flex-basis:100%}#elige label{order:2}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige label:last-of-type{flex:1}#elige label:last-of-type select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}.gru{height:200px}.gru small,.mapa small{font-size:11px}.mapa{grid-template-columns:repeat(12,minmax(0,1fr))}.mapa b{grid-column:1/-1;margin-top:8px}.mapa .esq{display:none}th,td{font-size:14px;padding:8px 3px}td:last-child,thead th{white-space:normal}.mapa button,.mapa u{height:32px}.sec{margin-top:30px}}
 </style></head><body>
 <div id="raiz">
 <header class="band cover"><div class="in">
 <div class="row sp" id="cab"><h1>Cuaderno de gastos</h1><div class="row" id="elige"><label>Año<select id="sa"></select></label><label>Mes<select id="sm"></select></label><button id="baja">Descargar app</button></div></div>
 <div class="top"><div><p id="de"></p><p class="big" id="total"></p><p id="frase"></p></div><div id="bars" aria-label="Gasto por mes en soles"></div></div>
 <section id="cam" hidden><div class="row"><label id="lm">Mes de la lista<select id="cmes"></select></label><span class="btn main" id="b1">Tomar foto<input type="file" id="f1" accept="image/*" capture="environment" aria-label="Tomar foto"></span><span class="btn" id="b2">Elegir una o más fotos<input type="file" id="f2" accept="image/*" multiple aria-label="Elegir una o más fotos"></span><button id="parar" hidden>Detener</button></div><p class="sm" id="camtxt" style="margin-top:8px"></p></section>
-<div id="avisos" aria-live="polite"></div><div id="toast" role="status"></div>
+<div id="avisos" aria-live="polite"></div><div id="toast" role="status"></div><div id="tip" hidden></div>
 </div></header>
 <main class="band paper"><div class="in"><div id="dos"><div id="lista"><div id="filtro" class="row" hidden><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><select id="orden" aria-label="Orden"><option value="hoja">Como en la hoja</option><option value="monto">Mayor monto primero</option></select></div>
 <div id="hojas"></div></div><div id="vista"></div></div></div></main>
@@ -141,7 +150,7 @@ async function gemini(prompt,blobs,signal){
 const suma=l=>l.reduce((t,i)=>t+cent(i.m),0),deMes=m=>hojas.filter(h=>h.mes===m),totMes=m=>suma(deMes(m).flatMap(h=>h.items));
 const p2=n=>String(n).padStart(2,'0');
 let anio,vista;
-const ruta=()=>{const m=location.hash.match(/^#mes-(\d{4})-(\d\d)$/),r=location.hash.match(/^#anio-(\d{4})$/);if(m&&+m[2]>=1&&+m[2]<=12){anio=+m[1];vista=m[2]}else{const ult=hojas.at(-1);anio=r?+r[1]:anio||(ult?+ult.mes.slice(0,4):hoy.getFullYear());vista='todo'}};
+const ruta=()=>{const m=location.hash.match(/^#mes-(\d{4})-(\d\d)$/),r=location.hash.match(/^#anio-(\d{4})$/);if(m&&+m[2]>=1&&+m[2]<=12){anio=+m[1];vista=m[2]}else if(location.hash==='#anios'){anio??=+(hojas.at(-1)?.mes.slice(0,4)||hoy.getFullYear());vista='anios'}else{const ult=hojas.at(-1);anio=r?+r[1]:anio||(ult?+ult.mes.slice(0,4):hoy.getFullYear());vista='todo'}};
 const ir=(a,v)=>{const h=v==='todo'?'#anio-'+a:'#mes-'+a+'-'+v;if(location.hash===h)pinta();else location.hash=h};
 const anios=()=>{const l=hojas.map(h=>+h.mes.slice(0,4)).filter(a=>a>2000),a=Math.min(2026,anio||2026,...l),b=Math.max(2027,anio||0,hoy.getFullYear(),...l);return Array.from({length:b-a+1},(_,i)=>a+i)};
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
@@ -154,10 +163,48 @@ let catA='';
 const catBars=(items,porMes)=>{const t=suma(items),r=CAT.map(k=>[k,suma(items.filter(i=>i.k===k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=r[0]?.[1]||1;return r.map(([k,v])=>'<div class="cat"><button data-cat="'+esc(k)+'" aria-expanded="'+(catA===k)+'"><span><b>'+esc(k)+'</b><span>'+S(v)+' <span class="soft">· '+(100*v/t).toFixed(0)+'%</span></span></span><i style="width:'+(100*v/mx)+'%"></i></button>'+(catA===k?listaCat(items.filter(i=>i.k===k),porMes):'')+'</div>').join('')};
 const difTxt=(h)=>{if(h.escrito==null)return '<span class="soft">La hoja no tiene total escrito</span>';const d=cent(h.escrito)-suma(h.items);return d?'<span class="red">La hoja dice '+S(cent(h.escrito))+': '+S(Math.abs(d))+(d>0?' de más':' de menos')+'</span>':'<span>Cuadra con el total escrito</span>'};
 function pinta(){ruta();resumen();if(enLinea())pend=true;else pintaHojas();pintaAvisos();pintaEstado()}
+// ---- Gráficos
+const corta=i=>MES[i].slice(0,3),deAnio=a=>hojas.filter(h=>h.mes.startsWith(String(a))).flatMap(h=>h.items),mesesDe=a=>MES.map((_,i)=>totMes(a+'-'+p2(i+1)));
+const dif=(a,b)=>a===b?'Igual':(a>b?'+':'−')+S(Math.abs(a-b)).replace(' ','\u00a0')+(b?' ('+Math.round(100*Math.abs(a-b)/b)+'%)':'');
+// Compara dos años solo en los meses que ambos tienen, para que un año a medias no engañe.
+const parejo=(a,b)=>{const x=mesesDe(a),y=mesesDe(b),m=MES.map((_,i)=>i).filter(i=>x[i]&&y[i]);return m.length?{i:m,m:m.length===12?'todo el año':m.map(corta).join(', ').toLowerCase(),x:m.reduce((t,i)=>t+x[i],0),y:m.reduce((t,i)=>t+y[i],0)}:null};
+const ficha=(t,v,n)=>'<div><dt>'+t+'</dt><dd>'+v+'</dd><dd>'+n+'</dd></div>';
+function fichas(its,top,t){
+  const c=CAT.map(k=>[k,suma(its.filter(i=>i.k===k))]).sort((a,b)=>b[1]-a[1])[0],p=parejo(anio,anio-1);
+  return '<dl class="datos">'+ficha('Donde más se gasta',esc(c[0]),S(c[1])+', el '+Math.round(100*c[1]/t)+'% del año')+ficha('Producto que más suma',esc(top.p),S(top.m)+' en '+plural(top.c,'unidad','unidades'))
+    +(p?ficha('Frente a '+(anio-1),dif(p.x,p.y),'Mismos meses: '+p.m):'')+'<div><button data-comparar style="justify-self:start">Comparar años</button></div></dl>';
+}
+// Categorías por mes: más intenso es más gasto.
+function mapaCal(its){
+  const f=CAT.map(k=>[k,MES.map((_,i)=>suma(its.filter(x=>x.k===k&&+x.mes.slice(5)===i+1)))]).filter(x=>x[1].some(Boolean)).sort((a,b)=>suma2(b[1])-suma2(a[1])),mx=Math.max(...f.flatMap(x=>x[1]));
+  return '<section class="sec"><h2>Categorías mes a mes</h2><p>Cuanto más fuerte el color, más se gastó. Toca un cuadro para ver ese mes.</p><div class="mapa"><b class="esq"></b>'+MES.map((_,i)=>'<small>'+corta(i)+'</small>').join('')
+    +f.map(([k,v])=>'<b>'+esc(k)+'</b>'+v.map((n,i)=>{const t=esc(S(n)+'\n'+k+', '+MES[i].toLowerCase());return n?'<button data-mk="'+esc(k)+'" data-mm="'+p2(i+1)+'" data-t="'+t+'" aria-label="'+t+'"><i style="--p:'+Math.round(18+82*n/mx)+'%"></i></button>':'<u></u>'}).join('')).join('')+'</div></section>';
+}
+const suma2=l=>l.reduce((a,b)=>a+b,0);
+function comparaAnios(){
+  const l=anios(),tt=l.map(a=>suma(deAnio(a))),mx=Math.max(...tt,1),con=l.filter((_,i)=>tt[i]),u=con.slice(-3),col=a=>'--c:var(--s'+(a%3)+')';
+  $('de').textContent='Gasto de todos los años';$('total').textContent=S(suma2(tt));
+  $('frase').textContent=!vivo?'Cargando.':!con.length?'Todavía no hay listas.':con.length===1?'Por ahora solo hay gastos de '+con[0]+'.':'El año más alto: '+l[tt.indexOf(mx)]+'.';
+  $('bars').style.gridTemplateColumns='repeat('+l.length+',minmax(0,110px))';
+  $('bars').innerHTML=l.map((a,i)=>'<button data-a="'+a+'" aria-label="'+a+': '+S(tt[i])+'"><span>'+(tt[i]?Math.round(tt[i]/100).toLocaleString('en-US'):'')+'</span><i style="height:'+(76*tt[i]/mx)+'%"></i><span>'+a+'</span></button>').join('');
+  $('dos').className='';
+  if(!u.length){$('vista').innerHTML='';return}
+  const ms=u.map(mesesDe),mm=Math.max(...ms.flat(),1),a=u.at(-1),b=u.at(-2),p=b&&parejo(a,b);
+  const cab='<thead><tr><th></th>'+u.map(y=>'<th scope="col">'+y+'</th>').join('')+(p?'<th scope="col">Cambio '+b+'–'+a+'</th>':'')+'</tr></thead>',fila=(n,v,x1,y1,c='')=>'<tr'+c+'><th scope="row">'+esc(n)+'</th>'+v.map(x=>'<td>'+(x?S(x):'–')+'</td>').join('')+(p?'<td>'+(x1||y1?dif(x1,y1):'–')+'</td>':'')+'</tr>';
+  const cs=CAT.map(k=>[k,u.map(y=>suma(deAnio(y).filter(i=>i.k===k)))]).filter(x=>suma2(x[1])).sort((x,y)=>suma2(y[1])-suma2(x[1])),tu=u.map(y=>suma(deAnio(y))),par=(y,k)=>p?suma(p.i.flatMap(i=>deMes(y+'-'+p2(i+1))).flatMap(h=>h.items).filter(i=>i.k===k)):0;
+  $('vista').innerHTML=(b?'<dl class="datos">'+(p?ficha(a+' frente a '+b,dif(p.x,p.y),'Mismos meses: '+p.m)+ficha('En '+a,S(p.x),p.m)+ficha('En '+b,S(p.y),p.m):ficha(a+' frente a '+b,'Aún no se puede comparar','No tienen meses en común'))+'</dl>'
+      :'<p style="margin-bottom:26px">Cuando subas listas de otro año, aquí se verán lado a lado con '+a+'.</p>')
+    +'<section><h2>Mes a mes</h2><div class="ley">'+u.map(y=>'<span style="'+col(y)+'">'+y+'</span>').join('')+'</div><div class="gru">'+MES.map((n,i)=>{const t=n+'\n'+u.map((y,j)=>y+': '+S(ms[j][i])).join('\n');return '<div tabindex="0" role="img" data-t="'+esc(t)+'" aria-label="'+esc(t.replace(/\n/g,', '))+'"><p>'+u.map((y,j)=>ms[j][i]?'<i style="'+col(y)+';height:'+Math.max(1,100*ms[j][i]/mm)+'%"></i>':'').join('')+'</p><small>'+corta(i)+'</small></div>'}).join('')+'</div>'
+    +'<details><summary>Ver los montos en una tabla</summary><div class="tabla"><table>'+cab+'<tbody>'+MES.map((n,i)=>fila(n,ms.map(x=>x[i]),...(p?.i.includes(i)?[ms.at(-1)[i],ms.at(-2)[i]]:[0,0]))).join('')+'</tbody></table></div></details></section>'
+    +'<section class="sec"><h2>En qué se gastó cada año</h2>'+(p?'<p>El cambio cuenta solo los meses que ambos años tienen: '+p.m+'.</p>':'')+'<div class="tabla"><table>'+cab+'<tbody>'+cs.map(([k,v])=>fila(k,v,par(a,k),par(b,k))).join('')+fila('Total',tu,p?.x,p?.y,' class="tot"')+'</tbody></table></div></section>';
+}
+const tip=e=>{const x=e.target.closest?.('[data-t]'),t=$('tip');if(!x){t.hidden=true;return}t.textContent=x.dataset.t;t.hidden=false;const r=x.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,r.left+r.width/2-t.offsetWidth/2))+'px';t.style.top=(r.top-t.offsetHeight-6>0?r.top-t.offsetHeight-6:r.bottom+6)+'px'};
+for(const e of['pointerover','focusin'])document.addEventListener(e,tip);addEventListener('scroll',()=>{$('tip').hidden=true},{passive:true});
 function resumen(){
   const A=String(anio),tm=MES.map((_,i)=>totMes(A+'-'+p2(i+1))),t=tm.reduce((a,b)=>a+b,0),con=tm.filter(Boolean).length,mx=Math.max(...tm,1),im=tm.indexOf(mx);
   const pon=(id,h,v)=>{const e=$(id);if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}e.value=v};
-  pon('sa',anios().map(a=>'<option>'+a+'</option>').join(''),A);
+  pon('sa',anios().map(a=>'<option value="'+a+'">'+a+'</option>').join('')+'<option value="anios">Todos</option>',vista==='anios'?'anios':A);
+  const comp=vista==='anios';$('sm').parentElement.hidden=comp;$('cam').hidden=!ed||comp;$('bars').style.gridTemplateColumns='';if(comp)return comparaAnios();
   pon('sm','<option value="todo">Todo el año</option>'+MES.map((n,i)=>'<option value="'+p2(i+1)+'">'+n+'</option>').join(''),vista);
   const todo=vista==='todo',n=+vista-1,hs=todo?[]:deMes(A+'-'+vista),li=hs.flatMap(h=>h.items),tt=todo?t:tm[n];
   $('de').textContent=todo?'Gasto total de '+A:'Gasto de '+MES[n].toLowerCase()+' '+A;$('total').textContent=S(tt);
@@ -170,7 +217,7 @@ function resumen(){
   if(vista==='todo'){
     const g={};for(const i of its){const k=i.p.toLowerCase();(g[k]??={p:i.p,c:0,m:0}).c+=i.c;g[k].m+=cent(i.m)}
     const top=Object.values(g).sort((a,b)=>b.m-a.m).slice(0,10);
-    $('vista').innerHTML=its.length?'<div class="cols"><section><h2>En qué se va la plata</h2>'+catBars(its,true)+'</section><section><h2>Lo que más suma</h2><ul>'+top.map(x=>'<li class="it"><span>'+x.c+'</span><b>'+esc(x.p)+'</b><span>'+S(x.m)+'</span></li>').join('')+'</ul></section></div>':'<h2>Aún no hay listas en '+A+'</h2><p>'+(ed?'Sube la foto de una lista para empezar.':'Cuando se suba una lista, aparecerá aquí.')+'</p>';
+    $('vista').innerHTML=its.length?fichas(its,top[0],t)+'<div class="cols"><section><h2>En qué se va la plata</h2>'+catBars(its,true)+'</section><section><h2>Lo que más suma</h2><ul class="top10">'+top.map(x=>'<li><span><b>'+esc(x.p)+'</b><span>'+S(x.m)+'</span></span><i style="width:'+100*x.m/top[0].m+'%"></i><small class="soft">'+plural(x.c,'unidad','unidades')+'</small></li>').join('')+'</ul></section></div>'+(con>1?mapaCal(its):''):'<h2>Aún no hay listas en '+A+'</h2><p>'+(ed?'Sube la foto de una lista para empezar.':'Cuando se suba una lista, aparecerá aquí.')+'</p>';
   }else{
     $('vista').innerHTML=li.length?'<h2>Por categoría</h2>'+catBars(li):'';
   }
@@ -185,7 +232,7 @@ function pintaHojas(){
   dibujaHojas();if(sel)$('hojas').querySelector(sel)?.focus({preventScroll:true});
 }
 function dibujaHojas(){
-  const dentro=vista!=='todo';$('filtro').hidden=!dentro||!deMes(anio+'-'+vista).some(h=>h.items.length);
+  const dentro=/^\d/.test(vista);$('filtro').hidden=!dentro||!deMes(anio+'-'+vista).some(h=>h.items.length);
   if(!dentro){$('hojas').innerHTML='';return}
   const q=$('q').value.trim().toLowerCase(),ro=!ed;
   $('hojas').innerHTML=deMes(anio+'-'+vista).map((h,n)=>{
@@ -202,7 +249,7 @@ let tm8;
 const avisa=(t,o={})=>{const a={t,...o};if(o.ed)avisos=avisos.filter(x=>!x.ed);avisos.push(a);if(avisos.length>8)avisos.shift();if(o.ed){clearTimeout(tm8);tm8=setTimeout(()=>{avisos=avisos.filter(x=>x!==a);pintaAvisos()},9000)}pintaAvisos();return a};
 function pintaEstado(){
   $('estado').textContent=aviso||'';
-  $('csv').hidden=!hojas.length;$('csv').disabled=!hojas.some(h=>h.mes.startsWith(anio));
+  $('csv').hidden=!hojas.length;$('csv').disabled=vista!=='anios'&&!hojas.some(h=>h.mes.startsWith(anio));
 }
 const FALLO={llave:'La llave de GitHub no es válida o venció. Para cambiarla, toca 5 veces el título de arriba.',permiso:'La llave de GitHub no tiene permiso para guardar en este repositorio.',limite:'GitHub pide esperar unos minutos.',red:'No se pudo guardar. Revisa tu internet y vuelve a intentar.'};
 let cola=Promise.resolve();
@@ -294,13 +341,13 @@ $('fi').onsubmit=ev=>{
 $('ddel').onclick=()=>{const e=dlgE;e.t==='hoja'?guarda(()=>escribe(e.h,()=>null),'Hoja borrada.'):guarda(()=>escribe(e.h,d=>{if(!d)throw{};d.items=d.items.filter(y=>y.i!==e.i);return d}),'Producto borrado.')};
 $('raiz').addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.v)ir(anio,d.v);else if(d.cat){catA=catA===d.cat?'':d.cat;resumen()}else if(d.i)abre({t:'item',h:d.h,i:d.i});else if('add' in d)abre({t:'item',h:d.add||undefined,mes:anio+'-'+vista});else if(d.hoja)abre({t:'hoja',h:d.hoja});
+  if(d.v)ir(anio,d.v);else if(d.a)ir(+d.a,'todo');else if('comparar' in d)location.hash='#anios';else if(d.mk){catA=d.mk;ir(anio,d.mm)}else if(d.cat){catA=catA===d.cat?'':d.cat;resumen()}else if(d.i)abre({t:'item',h:d.h,i:d.i});else if('add' in d)abre({t:'item',h:d.add||undefined,mes:anio+'-'+vista});else if(d.hoja)abre({t:'hoja',h:d.hoja});
   else if(d.x){avisos.splice(+d.x,1);pintaAvisos()}
   else if(d.undo){const a=avisos[+d.undo],u=a.u;b.disabled=true;try{await escribe(u.id,u.i?d=>{const x=d?.items.find(y=>y.i===u.i);if(!x)throw{};x.m=u.m;x.n=u.n;return d}:()=>u.prev);avisos=avisos.filter(y=>y!==a);avisa('Cambio deshecho.',{ed:1})}catch{b.disabled=false}}
 });
-$('sa').onchange=e=>ir(+e.target.value,'todo');$('sm').onchange=e=>ir(anio,e.target.value);
+$('sa').onchange=e=>{e.target.value==='anios'?location.hash='#anios':ir(+e.target.value,'todo')};$('sm').onchange=e=>ir(anio,e.target.value);
 $('q').oninput=pintaHojas;$('orden').onchange=pintaHojas;
-$('csv').onclick=async()=>{const c=v=>{const s=String(v);return '"'+(/^[=+\-@]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'},f=hojas.filter(h=>h.mes.startsWith(anio)).flatMap(h=>h.items.map(i=>[c(MES[+h.mes.slice(5)-1]),i.c,c(i.p),c(i.k),i.m.toFixed(2),c(i.n)].join(',')));const u=URL.createObjectURL(new Blob(['\ufeffMes,Cantidad,Producto,Categoría,Monto,Nota\r\n'+f.join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='gastos-'+anio+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+$('csv').onclick=async()=>{const c=v=>{const s=String(v);return '"'+(/^[=+\-@]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'},f=hojas.filter(h=>vista==='anios'||h.mes.startsWith(anio)).flatMap(h=>h.items.map(i=>[h.mes.slice(0,4),c(MES[+h.mes.slice(5)-1]),i.c,c(i.p),c(i.k),i.m.toFixed(2),c(i.n)].join(',')));const u=URL.createObjectURL(new Blob(['\ufeffAño,Mes,Cantidad,Producto,Categoría,Monto,Nota\r\n'+f.join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='gastos-'+(vista==='anios'?'todos':anio)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 addEventListener('hashchange',pinta);
 // ---- Permiso para editar
 function permisos(){ed=!!loc.get('github')&&vivo;fotos=ed&&!!loc.get('gemini');$('cam').hidden=!ed;$('b1').hidden=$('b2').hidden=!fotos;if(!fotos)$('camtxt').textContent='Falta la clave de Gemini para leer fotos. Para agregarla, toca 5 veces el título de arriba.'}
