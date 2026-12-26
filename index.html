@@ -56,7 +56,8 @@ form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}form 
 footer.band{padding-top:0}footer .in{justify-content:flex-end}#estado:empty{display:none}#estado{margin-right:auto}
 @media(display-mode:standalone){#baja{display:none}}
 ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
-@media(max-width:760px){#cab{gap:5px 8px}#cab h1{font-size:min(25px,5.9vw);flex:1;white-space:nowrap}#elige{display:contents}#cab::after{content:'';order:1;flex-basis:100%}#elige label{order:2}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige label:last-of-type{flex:1}#elige label:last-of-type select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}.gru{height:200px}.gru small,.mapa small{font-size:11px}.mapa{grid-template-columns:repeat(12,minmax(0,1fr))}.mapa b{grid-column:1/-1;margin-top:8px}.mapa .esq{display:none}th,td{font-size:14px;padding:8px 3px}td:last-child,thead th{white-space:normal}.mapa button,.mapa u{height:32px}.sec{margin-top:30px}}
+@media(max-width:760px){#cab{gap:5px 8px}#cab h1{font-size:min(25px,5.9vw);flex:1;white-space:nowrap}#elige{display:contents}#cab::after{content:'';order:1;flex-basis:100%}#elige label{order:2}#baja{font-size:14px;padding:8px 10px}.top,.cols,#dos.mes{grid-template-columns:minmax(0,1fr);gap:24px}#elige label:last-of-type{flex:1}#elige label:last-of-type select{flex:1}#bars{height:200px;gap:2px}.band{padding-block:22px}.gru{height:200px}.gru small,.mapa small{font-size:11px}.mapa{grid-template-columns:repeat(12,minmax(0,1fr))}.mapa b{grid-column:1/-1;margin-top:8px}.mapa .esq{display:none}th,td{font-size:14px;padding:8px 3px}td:last-child,thead th{white-space:normal}.mapa button,.mapa u{height:32px}.sec{margin-top:30px}#filtro{gap:10px}#orden,#pc{flex:1 1 0;min-width:0;padding-inline:12px}#pc{flex:0 0 auto;min-width:136px}#filtro input{order:1;flex-basis:100%}#dos.mes:not(.porcat) #vista,.porcat #hojas,.porcat #q,.mes #vista>h2{display:none}}
+@media(min-width:761px){#pc{display:none}}
 </style></head><body>
 <div id="raiz">
 <header class="band cover"><div class="in">
@@ -65,7 +66,7 @@ ol{margin:12px 0;padding-left:22px}ol li{border:0;padding:5px 0}
 <section id="cam" hidden><div class="row"><label id="lm">Mes de la lista<select id="cmes"></select></label><span class="btn main" id="b1">Tomar foto<input type="file" id="f1" accept="image/*" capture="environment" aria-label="Tomar foto"></span><span class="btn" id="b2">Elegir una o más fotos<input type="file" id="f2" accept="image/*" multiple aria-label="Elegir una o más fotos"></span><button id="parar" hidden>Detener</button></div><p class="sm" id="camtxt" style="margin-top:8px"></p></section>
 <div id="avisos" aria-live="polite"></div><div id="toast" role="status"></div><div id="tip" hidden></div>
 </div></header>
-<main class="band paper"><div class="in"><div id="dos"><div id="lista"><div id="filtro" class="row" hidden><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><select id="orden" aria-label="Orden"><option value="hoja">Como en la hoja</option><option value="monto">Mayor monto primero</option><option value="duda">Lo dudoso primero</option></select></div>
+<main class="band paper"><div class="in"><div id="dos"><div id="lista"><div id="filtro" class="row" hidden><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><select id="orden" aria-label="Orden"><option value="hoja">Como en la hoja</option><option value="monto">Mayor monto primero</option><option value="duda">Lo dudoso primero</option></select><button id="pc">Por categoría</button></div>
 <div id="hojas"></div></div><div id="vista"></div></div></div></main>
 <footer class="band paper"><div class="in row"><p class="sm" id="estado"></p><div class="row"><button id="csv" hidden>Descargar para Excel</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><form id="fi"><h2 id="dt"></h2>
@@ -177,7 +178,7 @@ const listaCat=(l,porMes)=>{
   const g={};for(const i of l){const x=g[i.p.trim().toLowerCase().replace(/\s+/g,' ')]??={p:i.p,c:0,m:0,u:new Set(),ms:new Set()};x.c+=i.c;x.m+=cent(i.m);x.u.add(Math.round(cent(i.m)/i.c));x.ms.add(+i.mes?.slice(5))}
   return '<ul>'+Object.values(g).sort((a,b)=>b.m-a.m).map(x=>{const n=[porMes?[...x.ms].sort((a,b)=>a-b).map(m=>MES[m-1]).join(', '):'',x.c!==1&&x.u.size===1?S([...x.u][0])+' c/u':''].filter(Boolean).join(' · ');
     return '<li class="it"><span>'+Number(x.c.toFixed(2))+'</span><div><b>'+esc(x.p)+'</b>'+(n?'<small>'+n+'</small>':'')+'</div><span>'+S(x.m)+'</span></li>'}).join('')+'</ul>'};
-let catA='';
+let catA='',porCat=false;
 const catBars=(items,porMes)=>{const t=suma(items),r=CAT.map(k=>[k,suma(items.filter(i=>i.k===k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=r[0]?.[1]||1;return r.map(([k,v])=>'<div class="cat"><button data-cat="'+esc(k)+'" aria-expanded="'+(catA===k)+'"><span><b>'+esc(k)+'</b><span>'+S(v)+' <span class="soft">· '+(100*v/t).toFixed(0)+'%</span></span></span><i style="width:'+(100*v/mx)+'%"></i></button>'+(catA===k?listaCat(items.filter(i=>i.k===k),porMes):'')+'</div>').join('')};
 const difTxt=(h)=>{if(h.escrito==null)return '<span class="soft">La hoja no tiene total escrito</span>';const d=cent(h.escrito)-suma(h.items);return d?'<span class="red">La hoja dice '+S(cent(h.escrito))+': '+S(Math.abs(d))+(d>0?' de más':' de menos')+'</span>':'<span>Cuadra con el total escrito</span>'};
 function pinta(){ruta();resumen();if(enLinea())pend=true;else pintaHojas();pintaAvisos();pintaEstado()}
@@ -230,7 +231,7 @@ function resumen(){
   else{const pv=n?tm[n-1]:totMes((anio-1)+'-12'),pn=MES[(n+11)%12].toLowerCase();$('frase').textContent=(li.length?plural(li.length,'producto','productos')+(pv&&tt?', '+(tt===pv?'igual que '+pn:S(Math.abs(tt-pv))+(tt>pv?' más que ':' menos que ')+pn):'')+'. ':'No hay listas de este mes. ')+'Total del año: '+S(t)+'.'}
   const corto=v=>v>=100000?(v/100000).toFixed(1)+'k':Math.round(v/100);
   $('bars').innerHTML=tm.map((v,i)=>'<button data-v="'+p2(i+1)+'" aria-pressed="'+(vista===p2(i+1))+'" aria-label="'+MES[i]+': '+S(v)+'"><span>'+(v?corto(v):'')+'</span><i style="height:'+(76*v/mx)+'%"></i><span>'+MES[i].slice(0,3)+'</span></button>').join('');
-  $('dos').className=todo?'':'mes';
+  const pc=porCat&&!!li.length;$('dos').className=todo?'':'mes'+(pc?' porcat':'');$('pc').textContent=pc?'Ver lista':'Por categoría';
   const its=hojas.filter(h=>h.mes.startsWith(A)).flatMap(h=>h.items.map(i=>({...i,mes:h.mes})));const fc=document.activeElement?.dataset?.cat;
   if(vista==='todo'){
     const g={};for(const i of its){const k=i.p.toLowerCase();(g[k]??={p:i.p,c:0,m:0}).c+=i.c;g[k].m+=cent(i.m)}
@@ -418,7 +419,7 @@ $('raiz').addEventListener('click',async ev=>{
   else if(d.undo){const a=avisos[+d.undo],u=a.u;b.disabled=true;try{await escribe(u.id,u.i?d=>{const x=d?.items.find(y=>y.i===u.i);if(!x)throw{};x.m=u.m;x.n=u.n;x.a=u.a||[];return d}:()=>u.prev);avisos=avisos.filter(y=>y!==a);avisa('Cambio deshecho.',{ed:1})}catch{b.disabled=false}}
 });
 $('sa').onchange=e=>{e.target.value==='anios'?location.hash='#anios':ir(+e.target.value,'todo')};$('sm').onchange=e=>ir(anio,e.target.value);
-$('q').oninput=pintaHojas;$('orden').onchange=pintaHojas;
+$('q').oninput=pintaHojas;$('orden').onchange=()=>{porCat=false;resumen();pintaHojas()};$('pc').onclick=()=>{porCat=!porCat;resumen()};
 $('csv').onclick=async()=>{const c=v=>{const s=String(v);return '"'+(/^[=+\-@]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'},f=hojas.filter(h=>vista==='anios'||h.mes.startsWith(anio)).flatMap(h=>h.items.map(i=>[h.mes.slice(0,4),c(MES[+h.mes.slice(5)-1]),i.c,c(i.p),c(i.k),i.m.toFixed(2),c(i.n)].join(',')));const u=URL.createObjectURL(new Blob(['\ufeffAño,Mes,Cantidad,Producto,Categoría,Monto,Nota\r\n'+f.join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='gastos-'+(vista==='anios'?'todos':anio)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 addEventListener('hashchange',pinta);
 // ---- Permiso para editar
