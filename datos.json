@@ -1,5 +1,5 @@
 {
- "act": 1798760270318,
+ "act": 1798760273805,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -482,7 +482,8 @@
      "p": "X",
      "k": "Gaseosas",
      "m": 6.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "chn4sgvv",
@@ -490,7 +491,7 @@
      "p": "Huevos (1 kg)",
      "k": "Huevos y embutidos",
      "m": 8,
-     "n": "Escrito 'Kuo' o 'Huo'; probablemente Huevos (1 kg), confirmar",
+     "n": "",
      "a": []
     },
     {
