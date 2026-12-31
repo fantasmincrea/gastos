@@ -1,5 +1,5 @@
 {
- "act": 1798760134691,
+ "act": 1798760197816,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -14,7 +14,8 @@
      "p": "Café",
      "k": "Despensa",
      "m": 3,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d2",
@@ -22,7 +23,8 @@
      "p": "Sporade",
      "k": "Agua y rehidratantes",
      "m": 5.6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d3",
@@ -30,7 +32,8 @@
      "p": "Guaraná 2 L",
      "k": "Gaseosas",
      "m": 6.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d4",
@@ -38,7 +41,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d5",
@@ -46,7 +50,8 @@
      "p": "Pepsi 1½ L",
      "k": "Gaseosas",
      "m": 5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d6",
@@ -54,7 +59,8 @@
      "p": "Agua ½ L",
      "k": "Agua y rehidratantes",
      "m": 1.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d7",
@@ -62,7 +68,8 @@
      "p": "Sporade",
      "k": "Agua y rehidratantes",
      "m": 2.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d8",
@@ -70,7 +77,8 @@
      "p": "Coca-Cola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d9",
@@ -78,7 +86,8 @@
      "p": "Huevos (1 kg)",
      "k": "Huevos y embutidos",
      "m": 8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d10",
@@ -86,7 +95,8 @@
      "p": "Chorizo",
      "k": "Huevos y embutidos",
      "m": 8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d11",
@@ -94,7 +104,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d12",
@@ -102,7 +113,8 @@
      "p": "Pepsi 1½ L",
      "k": "Gaseosas",
      "m": 5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d13",
@@ -110,7 +122,8 @@
      "p": "Coca-Cola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d14",
@@ -118,7 +131,8 @@
      "p": "Mantequilla Gloria",
      "k": "Mantequilla y lácteos",
      "m": 13.5,
-     "n": "Monto corregido a mano; 13.5 cuadra con el subtotal 148.2"
+     "n": "Monto corregido a mano; 13.5 cuadra con el subtotal 148.2",
+     "a": []
     },
     {
      "i": "d15",
@@ -126,7 +140,8 @@
      "p": "Coca-Cola ½ L",
      "k": "Gaseosas",
      "m": 3.8,
-     "n": "Tamaño deducido por el precio"
+     "n": "Tamaño deducido por el precio",
+     "a": []
     },
     {
      "i": "d16",
@@ -134,7 +149,8 @@
      "p": "Agua ½ L",
      "k": "Agua y rehidratantes",
      "m": 1.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d17",
@@ -142,7 +158,8 @@
      "p": "Coca-Cola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d18",
@@ -150,7 +167,8 @@
      "p": "Palta",
      "k": "Frutas y verduras",
      "m": 2.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d19",
@@ -158,7 +176,8 @@
      "p": "Bizcocho",
      "k": "Panadería y dulces",
      "m": 3.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d20",
@@ -166,7 +185,8 @@
      "p": "Huevos (1 kg)",
      "k": "Huevos y embutidos",
      "m": 8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d21",
@@ -174,7 +194,8 @@
      "p": "Coca-Cola ½ L",
      "k": "Gaseosas",
      "m": 3.8,
-     "n": "Tamaño deducido por el precio"
+     "n": "Tamaño deducido por el precio",
+     "a": []
     },
     {
      "i": "d22",
@@ -182,7 +203,8 @@
      "p": "Bizcocho",
      "k": "Panadería y dulces",
      "m": 2.5,
-     "n": "Sin cantidad en la hoja; se asume 1"
+     "n": "Sin cantidad en la hoja; se asume 1",
+     "a": []
     },
     {
      "i": "d23",
@@ -190,7 +212,8 @@
      "p": "Sin identificar",
      "k": "Otros",
      "m": 3.8,
-     "n": "No se lee en la foto (parece \"Carcelmor\")"
+     "n": "No se lee en la foto (parece \"Carcelmor\")",
+     "a": []
     },
     {
      "i": "d24",
@@ -198,7 +221,8 @@
      "p": "Sporade",
      "k": "Agua y rehidratantes",
      "m": 2.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d25",
@@ -206,7 +230,8 @@
      "p": "Mantequilla Gloria",
      "k": "Mantequilla y lácteos",
      "m": 12.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d26",
@@ -214,7 +239,8 @@
      "p": "Guaraná ½ L",
      "k": "Gaseosas",
      "m": 2,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d27",
@@ -222,7 +248,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d28",
@@ -230,7 +257,8 @@
      "p": "Coca-Cola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d29",
@@ -238,7 +266,8 @@
      "p": "Guaraná 3 L",
      "k": "Gaseosas",
      "m": 9.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d30",
@@ -246,7 +275,8 @@
      "p": "Chorizo",
      "k": "Huevos y embutidos",
      "m": 8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d31",
@@ -254,7 +284,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d32",
@@ -262,7 +293,8 @@
      "p": "Pepsi 1½ L",
      "k": "Gaseosas",
      "m": 5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d33",
@@ -270,7 +302,8 @@
      "p": "Turrón",
      "k": "Panadería y dulces",
      "m": 0.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d34",
@@ -278,7 +311,8 @@
      "p": "Mantequilla Gloria",
      "k": "Mantequilla y lácteos",
      "m": 12.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d35",
@@ -286,7 +320,8 @@
      "p": "Agua",
      "k": "Agua y rehidratantes",
      "m": 1.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d36",
@@ -294,7 +329,8 @@
      "p": "Coca-Cola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d37",
@@ -302,7 +338,8 @@
      "p": "Conserva de frutas",
      "k": "Despensa",
      "m": 12.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d38",
@@ -310,7 +347,8 @@
      "p": "Fanta 2 L",
      "k": "Gaseosas",
      "m": 8.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d39",
@@ -318,7 +356,8 @@
      "p": "Huevos (1 kg)",
      "k": "Huevos y embutidos",
      "m": 7.8,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d40",
@@ -326,7 +365,8 @@
      "p": "Bizcocho",
      "k": "Panadería y dulces",
      "m": 2,
-     "n": "Sin cantidad en la hoja; se asume 1"
+     "n": "",
+     "a": []
     },
     {
      "i": "d41",
@@ -334,7 +374,8 @@
      "p": "Marsella",
      "k": "Limpieza",
      "m": 5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d42",
@@ -342,7 +383,8 @@
      "p": "Fanta 2 L",
      "k": "Gaseosas",
      "m": 8.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d43",
@@ -350,7 +392,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d44",
@@ -358,7 +401,8 @@
      "p": "Inca Kola 1½ L",
      "k": "Gaseosas",
      "m": 6,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "d45",
@@ -366,7 +410,8 @@
      "p": "Inca Kola ½ L",
      "k": "Gaseosas",
      "m": 3.8,
-     "n": "Tamaño deducido por el precio"
+     "n": "Tamaño deducido por el precio",
+     "a": []
     },
     {
      "i": "d46",
@@ -374,7 +419,8 @@
      "p": "Cuzcos",
      "k": "Otros",
      "m": 11.2,
-     "n": ""
+     "n": "",
+     "a": []
     }
    ]
   },
