@@ -1,5 +1,5 @@
 {
- "act": 1798307466200,
+ "act": 1798760134691,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -375,6 +375,152 @@
      "k": "Otros",
      "m": 11.2,
      "n": ""
+    }
+   ]
+  },
+  "zfzs6889hh125ama": {
+   "mes": "2026-12",
+   "creado": 1798760134691,
+   "manual": false,
+   "huella": "e2ad47c14e3b46685de159bf",
+   "escrito": 79.7,
+   "items": [
+    {
+     "i": "6ktj5wxk",
+     "c": 1,
+     "p": "Palta",
+     "k": "Frutas y verduras",
+     "m": 3.5,
+     "n": "",
+     "a": []
+    },
+    {
+     "i": "kr6sam8a",
+     "c": 1,
+     "p": "Inca Kola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": "",
+     "a": []
+    },
+    {
+     "i": "djfz9nog",
+     "c": 1,
+     "p": "Sin identificar",
+     "k": "Otros",
+     "m": 9.8,
+     "n": "Nombre ilegible (parece 'A/D Mel Cl Rotrigo' o similar); confirmar producto",
+     "a": []
+    },
+    {
+     "i": "hw4vbtwx",
+     "c": 1,
+     "p": "Guaraná 3 L",
+     "k": "Gaseosas",
+     "m": 9.8,
+     "n": "",
+     "a": []
+    },
+    {
+     "i": "bw5hotd9",
+     "c": 1,
+     "p": "Pepsi 2 L",
+     "k": "Gaseosas",
+     "m": 5.8,
+     "n": "Escrito 'P 2vr' o 'P 2L'; confirmar si es Pepsi 2 L u otro producto",
+     "a": []
+    },
+    {
+     "i": "gz87a810",
+     "c": 1,
+     "p": "Pepsi 2 L",
+     "k": "Gaseosas",
+     "m": 6.5,
+     "n": "Escrito 'Pesu 2L' (posiblemente Pepsi 2 L); confirmar frente a la línea anterior",
+     "a": []
+    },
+    {
+     "i": "chn4sgvv",
+     "c": 1,
+     "p": "Huevos (1 kg)",
+     "k": "Huevos y embutidos",
+     "m": 8,
+     "n": "Escrito 'Kuo' o 'Huo'; probablemente Huevos (1 kg), confirmar",
+     "a": []
+    },
+    {
+     "i": "rs5w0t2r",
+     "c": 2,
+     "p": "Rosquitas",
+     "k": "Panadería y dulces",
+     "m": 3.4,
+     "n": "",
+     "a": []
+    },
+    {
+     "i": "ukx48xc0",
+     "c": 3,
+     "p": "Piruetas",
+     "k": "Panadería y dulces",
+     "m": 4.5,
+     "n": "Escrito 'Pimuetas' o 'Piruetas'; confirmar producto",
+     "a": []
+    },
+    {
+     "i": "v6brykot",
+     "c": 1,
+     "p": "Limón",
+     "k": "Frutas y verduras",
+     "m": 2.8,
+     "n": "Escrito 'Limon' o 'Lumos'; confirmar producto",
+     "a": []
+    },
+    {
+     "i": "1di8hy4i",
+     "c": 1,
+     "p": "Café",
+     "k": "Despensa",
+     "m": 3,
+     "n": "",
+     "a": []
+    },
+    {
+     "i": "2kcodjiq",
+     "c": 1,
+     "p": "Rosquitas",
+     "k": "Panadería y dulces",
+     "m": 1.8,
+     "n": "Monto dudoso: S/ 1.80 o S/ 7.80. El dígito '1' puede parecer '7'",
+     "a": [
+      7.8
+     ]
+    },
+    {
+     "i": "9622pdl0",
+     "c": 1,
+     "p": "Sopa",
+     "k": "Despensa",
+     "m": 2,
+     "n": "Marca o número sobrescrito antes de '1 sopa'; confirmar cantidad",
+     "a": []
+    },
+    {
+     "i": "a6s5jezy",
+     "c": 1,
+     "p": "Bubo",
+     "k": "Otros",
+     "m": 6.8,
+     "n": "Escrito 'Bubo'; verificar si es 'Bimbo' u otro producto. Hay un número tachado a la derech",
+     "a": []
+    },
+    {
+     "i": "9ytc4u47",
+     "c": 1,
+     "p": "Inca Kola 1½ L",
+     "k": "Gaseosas",
+     "m": 6,
+     "n": "",
+     "a": []
     }
    ]
   }
