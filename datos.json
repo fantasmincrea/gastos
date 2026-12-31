@@ -1,5 +1,5 @@
 {
- "act": 1798760314133,
+ "act": 1798760317862,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -545,7 +545,7 @@
      "p": "Sopa",
      "k": "Despensa",
      "m": 2,
-     "n": "Marca o número sobrescrito antes de '1 sopa'; confirmar cantidad",
+     "n": "",
      "a": []
     },
     {
