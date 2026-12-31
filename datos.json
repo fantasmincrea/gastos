@@ -1,5 +1,5 @@
 {
- "act": 1798760298782,
+ "act": 1798760314133,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -536,10 +536,8 @@
      "p": "Rosquitas",
      "k": "Panadería y dulces",
      "m": 1.8,
-     "n": "Monto dudoso: S/ 1.80 o S/ 7.80. El dígito '1' puede parecer '7'",
-     "a": [
-      7.8
-     ]
+     "n": "",
+     "a": []
     },
     {
      "i": "9622pdl0",
