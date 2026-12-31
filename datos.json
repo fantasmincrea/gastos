@@ -1,5 +1,5 @@
 {
- "act": 1798760240354,
+ "act": 1798760244085,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -455,7 +455,8 @@
      "p": "Ariel",
      "k": "Otros",
      "m": 9.8,
-     "n": "Nombre ilegible (parece 'A/D Mel Cl Rotrigo' o similar); confirmar producto"
+     "n": "",
+     "a": []
     },
     {
      "i": "hw4vbtwx",
