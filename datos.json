@@ -1,5 +1,5 @@
 {
- "act": 1798760294362,
+ "act": 1798760298782,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -509,7 +509,8 @@
      "p": "Pimientas",
      "k": "Panadería y dulces",
      "m": 4.5,
-     "n": ""
+     "n": "",
+     "a": []
     },
     {
      "i": "v6brykot",
@@ -517,7 +518,7 @@
      "p": "Limón",
      "k": "Frutas y verduras",
      "m": 2.8,
-     "n": "Escrito 'Limon' o 'Lumos'; confirmar producto",
+     "n": "",
      "a": []
     },
     {
