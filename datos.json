@@ -1,5 +1,5 @@
 {
- "act": 1798760257582,
+ "act": 1798760260069,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -473,7 +473,8 @@
      "p": "X",
      "k": "Gaseosas",
      "m": 5.8,
-     "n": "Escrito 'P 2vr' o 'P 2L'; confirmar si es Pepsi 2 L u otro producto"
+     "n": "",
+     "a": []
     },
     {
      "i": "gz87a810",
