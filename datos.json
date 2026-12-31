@@ -1,5 +1,5 @@
 {
- "act": 1798760198933,
+ "act": 1798760208294,
  "hojas": {
   "dic2026": {
    "mes": "2026-12",
@@ -209,11 +209,10 @@
     {
      "i": "d23",
      "c": 1,
-     "p": "Sin identificar",
+     "p": "No shabo",
      "k": "Otros",
      "m": 3.8,
-     "n": "No se lee en la foto (parece \"Carcelmor\")",
-     "a": []
+     "n": "No se lee en la foto (parece \"Carcelmor\")"
     },
     {
      "i": "d24",
